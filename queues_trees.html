@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queues & Trees - Our Simple Website</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Our Simple Website</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="algorithms.html">Algorithms (10)</a>
+                <a href="array_stacks.html">Arrays & Stacks</a>
+                <a href="queues_trees.html" class="active">Queues & Trees</a>
+                <a href="team.html">Our Team</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>🌲 Queues and Trees Implementation</h2>
+
+        <div class="card" style="border-top-color: #2a9d8f;">
+            <h3>1. Queues (FIFO)</h3>
+            <p>Queues follow the **FIFO (First-In, First-Out)** principle. Elements are inserted at the Rear (Enqueue) and removed from the Front (Dequeue).</p>
+            
+            <h4>Python Queue Implementation (using `collections.deque`)</h4>
+            <pre><code class="language-python">
+from collections import deque
+
+# Initialize a double-ended queue (perfect for efficient Queue ops)
+my_queue = deque()
+
+# Enqueue (Add to the right)
+my_queue.append("Task A")
+my_queue.append("Task B")
+print(f"Queue after Enqueue: {list(my_queue)}")
+
+# Dequeue (Remove from the left)
+removed_item = my_queue.popleft()
+print(f"Dequeued item: {removed_item}")
+print(f"Queue remaining: {list(my_queue)}")
+
+# Output:
+# Queue after Enqueue: ['Task A', 'Task B']
+# Dequeued item: Task A
+# Queue remaining: ['Task B']
+            </code></pre>
+        </div>
+
+        <div class="card" style="border-top-color: #0077b6;">
+            <h3>2. Trees (Inorder, Preorder, Postorder)</h3>
+            <p>A non-linear structure where data is organized hierarchically. We focus on Binary Tree traversals.</p>
+
+            <h4>C++ Tree Traversal Implementations</h4>
+            <pre><code class="language-cpp">
+struct Node {
+    int data;
+    Node *left;
+    Node *right;
+};
+
+// Traversal 1: Inorder (Left -> Root -> Right)
+void inorder(Node* root) {
+    if (root == NULL) return;
+    inorder(root->left);
+    cout << root->data << " ";
+    inorder(root->right);
+}
+
+// Traversal 2: Preorder (Root -> Left -> Right)
+void preorder(Node* root) {
+    if (root == NULL) return;
+    cout << root->data << " ";
+    preorder(root->left);
+    preorder(root->right);
+}
+
+// Traversal 3: Postorder (Left -> Right -> Root)
+void postorder(Node* root) {
+    if (root == NULL) return;
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->data << " ";
+}
+            </code></pre>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Group Project | Data Structures & Algorithms Showcase</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-python.min.js"></script>
+</body>
+</html>

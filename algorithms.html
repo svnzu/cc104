@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithms - Our Simple Website</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Our Simple Website</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="algorithms.html" class="active">Algorithms (10)</a>
+                <a href="array_stacks.html">Arrays & Stacks</a>
+                <a href="queues_trees.html">Queues & Trees</a>
+                <a href="team.html">Our Team</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>📈 10 Algorithms and Pseudocode</h2>
+        <div class="content-grid">
+            
+            <div class="card">
+                <h3>1. Bubble Sort</h3>
+                <p>Compares adjacent elements and swaps them if they are in the wrong order. Least efficient sorting algorithm. Complexity: $O(n^2)$</p>
+                <pre><code class="language-none">// PSEUDOCODE: Bubble Sort
+function bubbleSort(arr):
+    n = length(arr)
+    for i from 0 to n-2:
+        for j from 0 to n-i-2:
+            if arr[j] > arr[j+1]:
+                swap(arr[j], arr[j+1])
+    return arr</code></pre>
+            </div>
+
+            <div class="card">
+                <h3>2. Insertion Sort</h3>
+                <p>Builds the final sorted array one item at a time by inserting elements into their correct position in the sorted part. Complexity: $O(n^2)$</p>
+                <pre><code class="language-none">// PSEUDOCODE: Insertion Sort
+function insertionSort(arr):
+    for i from 1 to length(arr) - 1:
+        key = arr[i]
+        j = i - 1
+        while j >= 0 and arr[j] > key:
+            arr[j+1] = arr[j]
+            j = j - 1
+        arr[j+1] = key</code></pre>
+            </div>
+
+            <div class="card">
+                <h3>3. Selection Sort</h3>
+                <p>Repeatedly finds the minimum element from the unsorted part and places it at the beginning. Complexity: $O(n^2)$</p>
+                <pre><code class="language-none">// PSEUDOCODE: Selection Sort
+function selectionSort(arr):
+    n = length(arr)
+    for i from 0 to n-2:
+        min_idx = i
+        for j from i+1 to n-1:
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        swap(arr[i], arr[min_idx])</code></pre>
+            </div>
+            
+            <div class="card">
+                <h3>4. Linear Search</h3>
+                <p>Sequentially checks every element in a list until a match is found or the list is exhausted. Works on unsorted data. Complexity: $O(n)$</p>
+                <pre><code class="language-none">// PSEUDOCODE: Linear Search
+function linearSearch(arr, target):
+    for i from 0 to length(arr) - 1:
+        if arr[i] == target:
+            return i
+    return -1</code></pre>
+            </div>
+
+            <div class="card">
+                <h3>5. Binary Search</h3>
+                <p>An efficient search algorithm that works on **sorted** arrays by repeatedly dividing the search interval in half. Complexity: $O(\log n)$</p>
+                <pre><code class="language-none">// PSEUDOCODE: Binary Search
+function binarySearch(arr, target):
+    low = 0
+    high = length(arr) - 1
+    while low <= high:
+        mid = (low + high) / 2
+        if arr[mid] == target:
+            return mid
+        else if arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1</code></pre>
+            </div>
+            
+            <div class="card">
+                <h3>6. Depth First Search (DFS)</h3>
+                <p>A graph traversal method that explores as far as possible along each branch before backtracking. Uses a Stack. Complexity: $O(V+E)$</p>
+                <pre><code class="language-none">// PSEUDOCODE: DFS
+function DFS(graph, start_node):
+    create Stack S
+    S.push(start_node)
+    mark start_node as visited
+    while S is not empty:
+        current = S.pop()
+        for each neighbor of current:
+            if neighbor is not visited:
+                mark neighbor as visited
+                S.push(neighbor)</code></pre>
+            </div>
+
+            <div class="card">
+                <h3>7. Breadth First Search (BFS)</h3>
+                <p>A graph traversal method that explores all neighbors at the current depth level before moving to the next level. Uses a Queue. Complexity: $O(V+E)$</p>
+                <pre><code class="language-none">// PSEUDOCODE: BFS
+function BFS(graph, start_node):
+    create Queue Q
+    Q.enqueue(start_node)
+    mark start_node as visited
+    while Q is not empty:
+        current = Q.dequeue()
+        for each neighbor of current:
+            if neighbor is not visited:
+                mark neighbor as visited
+                Q.enqueue(neighbor)</code></pre>
+            </div>
+
+            <div class="card">
+                <h3>8. Recursive Factorial</h3>
+                <p>Calculates the factorial $n!$ recursively by multiplying $n$ by the factorial of $(n-1)$.</p>
+                <pre><code class="language-none">// PSEUDOCODE: Recursive Factorial
+function factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)</code></pre>
+            </div>
+
+            <div class="card">
+                <h3>9. Sum of Array</h3>
+                <p>A simple algorithm to iterate through all elements of an array and calculate their total sum. Complexity: $O(n)$</p>
+                <pre><code class="language-none">// PSEUDOCODE: Array Summation
+function sumArray(arr):
+    total = 0
+    for element in arr:
+        total = total + element
+    return total</code></pre>
+            </div>
+
+            <div class="card">
+                <h3>10. Even/Odd Check</h3>
+                <p>Determines if a number is even or odd by checking the remainder when divided by 2 using the modulo operator.</p>
+                <pre><code class="language-none">// PSEUDOCODE: Even/Odd Check
+function isEven(number):
+    if number MOD 2 == 0:
+        return true
+    else:
+        return false</code></pre>
+            </div>
+
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Group Project | Data Structures & Algorithms Showcase</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-none.min.js"></script>
+</body>
+</html>

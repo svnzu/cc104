@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays & Stacks - Our Simple Website</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Our Simple Website</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="algorithms.html">Algorithms (10)</a>
+                <a href="array_stacks.html" class="active">Arrays & Stacks</a>
+                <a href="queues_trees.html">Queues & Trees</a>
+                <a href="team.html">Our Team</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>🛠️ Arrays and Stacks Implementation</h2>
+
+        <div class="card" style="border-top-color: #f4a261;">
+            <h3>1. Array Implementation (C++)</h3>
+            <p>The Array is a collection of elements stored at contiguous memory locations. Accessing an element is $O(1)$.</p>
+            <pre><code class="language-cpp">
+#include <iostream>
+using namespace std;
+
+// C++ implementation showing basic Array operations
+int main() {
+    int size = 5;
+    int data[size] = {10, 20, 30, 40, 50}; // Initialization
+    
+    // Access and print elements
+    cout << "Array Elements: ";
+    for (int i = 0; i < size; i++) {
+        cout << data[i] << " ";
+    }
+    cout << "\nElement at index 3: " << data[3] << endl; // O(1) Access
+    
+    // Update
+    data[0] = 99;
+    cout << "First element updated to: " << data[0] << endl;
+    return 0;
+}
+            </code></pre>
+        </div>
+
+        <div class="card" style="border-top-color: #e76f51;">
+            <h3>2. Stacks (Infix, Prefix, Postfix)</h3>
+            <p>Stacks follow the **LIFO (Last-In, First-Out)** principle. Essential for expression conversion and evaluation.</p>
+            
+            <h4>C++ Basic Stack Operations (Push/Pop)</h4>
+            <pre><code class="language-cpp">
+#define MAX 100
+int stack_arr[MAX];
+int top = -1;
+
+void push(int item) {
+    if (top >= MAX - 1) {
+        cout << "Stack Overflow" << endl;
+    } else {
+        stack_arr[++top] = item;
+    }
+}
+
+int pop() {
+    if (top < 0) {
+        cout << "Stack Underflow" << endl;
+        return -1; 
+    } else {
+        return stack_arr[top--];
+    }
+}
+            </code></pre>
+
+            <h4>Python: Postfix Evaluation Example</h4>
+            <p>Example: evaluating an expression written in Postfix form (e.g., `2 3 4 * +`).</p>
+            <pre><code class="language-python">
+# Python implementation for Postfix Evaluation
+def evaluate_postfix(expression):
+    stack = []
+    for char in expression.split():
+        if char.isdigit():
+            stack.append(int(char))
+        else:
+            operand2 = stack.pop()
+            operand1 = stack.pop()
+            if char == '+': stack.append(operand1 + operand2)
+            elif char == '*': stack.append(operand1 * operand2)
+            # Add logic for Infix to Postfix conversion here...
+    return stack[0]
+
+# print(evaluate_postfix("2 3 4 * +")) 
+# Output: 14 (Calculation: 2 + (3 * 4))
+            </code></pre>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Group Project | Data Structures & Algorithms Showcase</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-python.min.js"></script>
+</body>
+</html>
