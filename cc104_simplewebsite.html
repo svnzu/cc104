@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Simple Website: Data Structures & Algorithms</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Our Simple Website</h1>
+            <nav>
+                <a href="#algorithms">Algorithms (10)</a>
+                <a href="#data-structures">Data Structures</a>
+                <a href="#team">Our Team</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="intro" class="card">
+            <h2>Welcome to our Group Project!</h2>
+            <p>This website serves as a showcase of fundamental algorithms and data structures implemented in C++ and Python, demonstrating our understanding of core computer science concepts.</p>
+        </section>
+
+        <section id="algorithms" class="content-section">
+            <h2>✨ 10 Algorithms & Pseudocode</h2>
+            <div class="grid-container">
+                
+                <div class="algo-card">
+                    <h3>1. Bubble Sort</h3>
+                    <p>A simple sorting algorithm that repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order. Time Complexity: $O(n^2)$</p>
+                    <pre><code class="language-none">
+// PSEUDOCODE: Bubble Sort
+function bubbleSort(arr):
+    n = length(arr)
+    for i from 0 to n-2:
+        for j from 0 to n-i-2:
+            if arr[j] > arr[j+1]:
+                swap(arr[j], arr[j+1])
+    return arr
+                    </code></pre>
+                </div>
+
+                <div class="algo-card">
+                    <h3>2. Binary Search</h3>
+                    <p>An efficient algorithm for finding an item from a **sorted** list of items. It works by repeatedly dividing the search interval in half. Time Complexity: $O(\log n)$</p>
+                    <pre><code class="language-none">
+// PSEUDOCODE: Binary Search
+function binarySearch(arr, target):
+    low = 0
+    high = length(arr) - 1
+    while low <= high:
+        mid = (low + high) / 2
+        if arr[mid] == target:
+            return mid
+        else if arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+                    </code></pre>
+                </div>
+                
+                <div class="algo-card">
+                    <h3>3. Factorial (Iterative)</h3>
+                    <p>Calculates the factorial of a non-negative integer $n$, denoted by $n!$, which is the product of all positive integers less than or equal to $n$.</p>
+                    <pre><code class="language-none">
+// PSEUDOCODE: Factorial
+function calculateFactorial(n):
+    if n == 0:
+        return 1
+    result = 1
+    for i from 1 to n:
+        result = result * i
+    return result
+                    </code></pre>
+                </div>
+
+                <div class="algo-card">
+                    <h3>4. Linear Search</h3>
+                    <p>Checks every element in the list sequentially until the desired target element is found or the list ends. Time Complexity: $O(n)$</p>
+                    <pre><code class="language-none">
+// PSEUDOCODE: Linear Search
+function linearSearch(arr, target):
+    for i from 0 to length(arr) - 1:
+        if arr[i] == target:
+            return i
+    return -1
+                    </code></pre>
+                </div>
+
+                <div class="algo-card">
+                    <h3>5. Selection Sort</h3>
+                    <p>Sorts an array by repeatedly finding the minimum element from the unsorted part and putting it at the beginning. Time Complexity: $O(n^2)$</p>
+                    <pre><code class="language-none">
+// PSEUDOCODE: Selection Sort
+function selectionSort(arr):
+    n = length(arr)
+    for i from 0 to n-2:
+        min_idx = i
+        for j from i+1 to n-1:
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        swap(arr[i], arr[min_idx])
+    return arr
+                    </code></pre>
+                </div>
+
+                <div class="algo-card">
+                    <h3>6. Insertion Sort</h3>
+                    <p>Builds the final sorted array one item at a time. It iterates through the input elements and inserts each element into its proper position in the sorted part. Time Complexity: $O(n^2)$</p>
+                    <pre><code class="language-none">
+// PSEUDOCODE: Insertion Sort
+function insertionSort(arr):
+    n = length(arr)
+    for i from 1 to n-1:
+        key = arr[i]
+        j = i - 1
+        while j >= 0 and arr[j] > key:
+            arr[j+1] = arr[j]
+            j = j - 1
+        arr[j+1] = key
+    return arr
+                    </code></code/pre>
+                </div>
+
+                <div class="algo-card">
+                    <h3>7. Fibonacci Sequence</h3>
+                    <p>A sequence where each number is the sum of the two preceding ones, usually starting with 0 and 1. ($0, 1, 1, 2, 3, 5, 8, ...$)</p>
+                    <pre><code class="language-none">
+// PSEUDOCODE: Fibonacci Sequence
+function fibonacci(n):
+    if n <= 1:
+        return n
+    a = 0
+    b = 1
+    for i from 2 to n:
+        next = a + b
+        a = b
+        b = next
+    return b
+                    </code></pre>
+                </div>
+
+                <div class="algo-card">
+                    <h3>8. BFS (Graph)</h3>
+                    <p>Algorithm for traversing or searching tree or graph data structures. It explores all the neighbor nodes at the present depth level before moving on to the nodes at the next depth level.</p>
+                    <pre><code class="language-none">
+// PSEUDOCODE: BFS
+function BFS(graph, start_node):
+    create queue Q
+    Q.enqueue(start_node)
+    mark start_node as visited
+    while Q is not empty:
+        current = Q.dequeue()
+        print current
+        for each neighbor of current:
+            if neighbor is not visited:
+                mark neighbor as visited
+                Q.enqueue(neighbor)
+                    </code></pre>
+                </div>
+
+                <div class="algo-card">
+                    <h3>9. DFS (Graph)</h3>
+                    <p>Algorithm for traversing tree or graph data structures. It starts at the root (or an arbitrary node) and explores as far as possible along each branch before backtracking.</p>
+                    <pre><code class="language-none">
+// PSEUDOCODE: DFS
+function DFS(graph, start_node):
+    create stack S
+    S.push(start_node)
+    mark start_node as visited
+    while S is not empty:
+        current = S.pop()
+        print current
+        for each neighbor of current:
+            if neighbor is not visited:
+                mark neighbor as visited
+                S.push(neighbor)
+                    </code></pre>
+                </div>
+
+                <div class="algo-card">
+                    <h3>10. Array Summation</h3>
+                    <p>A basic algorithm to calculate the sum of all elements in an array or list.</p>
+                    <pre><code class="language-none">
+// PSEUDOCODE: Array Summation
+function sumArray(arr):
+    total = 0
+    for element in arr:
+        total = total + element
+    return total
+                    </code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="data-structures" class="content-section">
+            <h2>🧱 C++ / Python Data Structure Implementations</h2>
+            
+            <div class="ds-container">
+                <h3>1. Array (Static Array in C++)</h3>
+                <p>A data structure that stores a collection of elements of the same data type in contiguous memory locations. Accessing elements is $O(1)$.</p>
+                <p class="language-label">C++ Implementation: Access & Update</p>
+                <pre><code class="language-cpp">
+#include <iostream>
+using namespace std;
+
+int main() {
+    // Declaration and Initialization
+    int arr[5] = {10, 20, 30, 40, 50};
+    
+    // Accessing an element (O(1))
+    cout << "Element at index 2: " << arr[2] << endl; // Output: 30
+
+    // Updating an element
+    arr[2] = 99;
+    cout << "Updated element at index 2: " << arr[2] << endl; // Output: 99
+    
+    return 0;
+}
+                </code></pre>
+            </div>
+
+            <div class="ds-container">
+                <h3>2. Stacks (LIFO)</h3>
+                <p>A linear data structure that follows the Last-In, First-Out (LIFO) principle. Operations include `push`, `pop`, and `peek`.</p>
+                
+                <p class="language-label">C++ Implementation: Basic Stack (using array for simplicity)</p>
+                <pre><code class="language-cpp">
+// Basic Stack structure (Push/Pop)
+#define MAX_SIZE 100
+int stack[MAX_SIZE], top = -1;
+
+void push(int val) {
+    if (top >= MAX_SIZE - 1) {
+        cout << "Stack Overflow" << endl;
+    } else {
+        stack[++top] = val;
+    }
+}
+
+int pop() {
+    if (top < 0) {
+        cout << "Stack Underflow" << endl;
+        return -1;
+    } else {
+        return stack[top--];
+    }
+}
+                </code></pre>
+
+                <p class="language-label">Python Example: Postfix Evaluation</p>
+                <pre><code class="language-python">
+# Python logic for evaluating a Postfix expression (example: "2 3 1 * + 9 -")
+def evaluatePostfix(expression):
+    stack = []
+    for char in expression.split():
+        if char.isdigit():
+            stack.append(int(char))
+        else:
+            operand2 = stack.pop()
+            operand1 = stack.pop()
+            if char == '+': stack.append(operand1 + operand2)
+            elif char == '-': stack.append(operand1 - operand2)
+            elif char == '*': stack.append(operand1 * operand2)
+            elif char == '/': stack.append(operand1 / operand2)
+    return stack[0]
+
+# print(evaluatePostfix("2 3 1 * + 9 -")) // Expected Output: -4
+                </code></pre>
+            </div>
+
+            <div class="ds-container">
+                <h3>3. Queues (FIFO)</h3>
+                <p>A linear data structure that follows the First-In, First-Out (FIFO) principle. Operations include `enqueue` (add) and `dequeue` (remove).</p>
+                
+                <p class="language-label">Python Implementation: Basic Queue</p>
+                <pre><code class="language-python">
+from collections import deque
+
+# Initialize a queue
+queue = deque()
+
+# Enqueue (Add elements to the right end)
+queue.append(10)
+queue.append(20)
+queue.append(30)
+print(f"Queue after Enqueue: {list(queue)}")
+
+# Dequeue (Remove element from the left end)
+front_element = queue.popleft()
+print(f"Dequeued element: {front_element}")
+print(f"Queue after Dequeue: {list(queue)}")
+
+# Output:
+# Queue after Enqueue: [10, 20, 30]
+# Dequeued element: 10
+# Queue after Dequeue: [20, 30]
+                </code></pre>
+            </div>
+
+            <div class="ds-container">
+                <h3>4. Trees (Binary Search Tree Traversal)</h3>
+                <p>A non-linear data structure consisting of nodes in a parent-child relationship. Traversal methods include Inorder, Preorder, and Postorder.</p>
+                
+                <p class="language-label">C++ Implementation: Tree Traversal Functions</p>
+                <pre><code class="language-cpp">
+// Node structure for a Binary Search Tree
+struct Node {
+    int data;
+    Node *left;
+    Node *right;
+};
+
+// Inorder Traversal: Left -> Root -> Right (Yields sorted data in BST)
+void inorder(Node* root) {
+    if (root == NULL) return;
+    inorder(root->left);
+    cout << root->data << " ";
+    inorder(root->right);
+}
+
+// Preorder Traversal: Root -> Left -> Right
+void preorder(Node* root) {
+    if (root == NULL) return;
+    cout << root->data << " ";
+    preorder(root->left);
+    preorder(root->right);
+}
+
+// Postorder Traversal: Left -> Right -> Root
+void postorder(Node* root) {
+    if (root == NULL) return;
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->data << " ";
+}
+                </code></pre>
+            </div>
+        </section>
+
+        <section id="team" class="content-section">
+            <h2>👥 Our Simple Website Team</h2>
+            <p>We are a dedicated group of 10 students who collaborated to bring this project to life.</p>
+            <ul class="team-list">
+                <li>Jefferson Mendoza</li>
+                <li>Jellian Amparado</li>
+                <li>Carla Duazo</li>
+                <li>Bernalyn Garcillano</li>
+                <li>Prince Aguinaldo</li>
+                <li>LordJodel Andrada</li>
+                <li>Clint Edar</li>
+                <li>Jerome Ordinario</li>
+                <li>Yxelle Cabading</li>
+                <li>Vince Paneda</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Group Project | Data Structures & Algorithms Showcase</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-python.min.js"></script>
+</body>
+</html>
